@@ -26,7 +26,7 @@ class QuoteFactory extends Factory
             'subtotal' => $subtotal,
             'tax' => $tax,
             'total' => round($subtotal + $tax),
-            'status' => fake()->randomElement(['pending', 'paid', 'cancelled']),            
+            'status' => fake()->randomElement(['pending', 'paid', 'cancelled', 'approved']),            
         ];
     }
 }
