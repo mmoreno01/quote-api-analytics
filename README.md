@@ -12,3 +12,7 @@ RESTful API built with Laravel and MySQL for managing SAT-catalog quotes, financ
 - **Backend:** PHP 8.x, Laravel
 - **Database & Cache:** MySQL, Redis
 - **Testing & DevOps:** Pest, Docker
+ 
+## Performance Optimization 
+- Added a composite index on `(status, created_at)` in `quotes`, shifting query plan access from `ALL` (`~4,943` rows with `Using filesort`) to `ref` (`~1,180` rows, `Using where`).
+- Enabled strict lazy-loading prevention (`Model::preventLazyLoading`) in non-production environments and used selective eager loading (`items` and `items.product`) to eliminate N+1 bottlenecks.
